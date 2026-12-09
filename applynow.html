@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Swaminarayan University · Admissions</title>
+  <meta name="description" content="Swaminarayan University, Kalol — holistic education across Engineering, Management, Commerce, Science, Law, Arts and IT.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <style>
+    /* ----- global reset & variables (unchanged) ----- */
+    :root{
+      --navy-950: #0a1230;
+      --navy-900: #10184a;
+      --navy-800: #182869;
+      --navy-700: #223594;
+      --gold-600: #b8862f;
+      --gold-500: #d4a13f;
+      --gold-300: #e9c876;
+      --gold-100: #f6e8c8;
+      --parchment: #faf6ee;
+      --parchment-deep: #f2ead9;
+      --ink: #1b2035;
+      --ink-soft: #565b74;
+      --line: rgba(16,24,74,0.10);
+      --white: #ffffff;
+      --open-bg: #eaf3e8;
+      --open-text: #2f6b3a;
+      --serif: 'Fraunces', serif;
+      --sans: 'Inter', sans-serif;
+      --mono-ish: 'Manrope', sans-serif;
+      --radius-lg: 26px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --shadow-soft: 0 20px 50px -20px rgba(10,18,48,0.35);
+      --shadow-tight: 0 8px 24px -10px rgba(10,18,48,0.25);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{
+      font-family:var(--sans);
+      background:var(--parchment);
+      color:var(--ink);
+      line-height:1.55;
+      overflow-x:hidden;
+    }
+    img{max-width:100%;display:block;}
+    a{color:inherit;}
+    button{font-family:inherit;}
+    @media (prefers-reduced-motion: reduce){
+      *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+    }
+    .eyebrow{
+      font-family:var(--mono-ish); font-weight:700; letter-spacing:0.14em;
+      text-transform:uppercase; font-size:0.72rem; color:var(--gold-600);
+    }
+    .loader{
+      position:fixed; inset:0; background:var(--navy-950); z-index:9999;
+      display:flex; align-items:center; justify-content:center;
+      transition:opacity 0.7s var(--ease), visibility 0.7s var(--ease);
+    }
+    .loader.hide{opacity:0; visibility:hidden;}
+    .loader-mark{
+      font-family:var(--serif); font-size:1.1rem; color:var(--gold-300);
+      letter-spacing:0.06em; display:flex; flex-direction:column; align-items:center; gap:14px;
+    }
+    .loader-ring{
+      width:46px;height:46px; border:2px solid rgba(233,200,118,0.18);
+      border-top-color:var(--gold-500); border-radius:50%; animation:spin 0.9s linear infinite;
+    }
+    @keyframes spin{to{transform:rotate(360deg);}}
+    .header{
+      position:fixed; top:0; width:100%; z-index:1000; padding:14px 0;
+      background:rgba(250,246,238,0.82); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--line);
+      transition:padding 0.3s var(--ease), background 0.3s var(--ease);
+    }
+    .header.scrolled{padding:8px 0; background:rgba(250,246,238,0.96); box-shadow:0 4px 24px rgba(10,18,48,0.06);}
+    .header .container{
+      max-width:1280px; margin:0 auto; padding:0 28px;
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .brand{display:flex; align-items:center; gap:12px; text-decoration:none;}
+    .brand-logo-img{height:46px; width:auto; object-fit:contain; display:block;}
+    .nav-links{display:flex; align-items:center; gap:30px;}
+    .nav-links a:not(.btn-enroll){
+      font-weight:600; font-size:0.86rem; color:var(--ink); text-decoration:none;
+      display:flex; align-items:center; gap:7px; position:relative; padding-bottom:2px;
+    }
+    .nav-links a:not(.btn-enroll)::after{
+      content:''; position:absolute; left:0; bottom:-4px; width:0; height:2px;
+      background:var(--gold-500); transition:width 0.25s var(--ease);
+    }
+    .nav-links a:not(.btn-enroll):hover::after{width:100%;}
+    .nav-links a i{font-size:0.85rem; color:var(--gold-600);}
+    .btn-enroll{
+      background:var(--navy-950); color:var(--white) !important; padding:11px 24px; border-radius:40px;
+      font-weight:700; font-size:0.82rem; border:none; cursor:pointer; letter-spacing:0.02em;
+      box-shadow:0 6px 18px rgba(10,18,48,0.22);
+      transition:transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease);
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    .btn-enroll:hover{transform:translateY(-2px); box-shadow:0 12px 26px rgba(10,18,48,0.3); background:var(--navy-800);}
+    .nav-mobile-icon{display:none; font-size:1.3rem; color:var(--navy-950); cursor:pointer; background:none; border:none;}
+    .hero{
+      margin-top:0; 
+      width:100%; 
+      height:96vh; 
+      min-height:600px; 
+      position:relative; 
+      overflow:hidden; 
+      background:var(--navy-950);
+    }
+    .hero-swiper{
+      width:100%; 
+      height:100%;
+    }
+    .hero-swiper .swiper-slide{
+      position:relative; 
+      width:100%; 
+      height:100%;
+    }
+    /* ----- CLEAR, UNFILTERED HERO IMAGES: no overlay, no gradient, no pseudo-element ----- */
+    .hero-swiper .swiper-slide img{
+      width:100%; 
+      height:100%; 
+      object-fit:cover; 
+      display:block;
+    }
+    /* remove the dark overlay and gradient from the slides */
+    .hero-swiper .swiper-slide::after{
+      display: none;  /* completely remove the overlay */
+    }
+    .hero-swiper .swiper-pagination-bullet{background:rgba(255,255,255,0.55); opacity:1; width:8px; height:8px;}
+    .hero-swiper .swiper-pagination-bullet-active{background:var(--gold-500); width:26px; border-radius:10px;}
+    .hero-content{
+      position:absolute; inset:0; z-index:10; display:flex; flex-direction:column; justify-content:flex-end;
+      padding:0 8% 12%; color:var(--white); pointer-events:none;
+    }
+    .hero-content .eyebrow{color:var(--gold-300); margin-bottom:18px;}
+    .hero-content h1{
+      font-family:var(--serif); font-weight:600; font-size:clamp(2.4rem, 5.5vw, 4.6rem);
+      letter-spacing:-0.02em; line-height:1.05; max-width:820px; text-shadow:0 8px 30px rgba(0,0,0,0.35);
+    }
+    .hero-content h1 em{font-style:italic; color:var(--gold-300); font-weight:500;}
+    .hero-content p{font-size:1.15rem; font-weight:400; max-width:480px; margin-top:18px; color:rgba(255,255,255,0.86);}
+    .hero-scroll-cue{
+      position:absolute; bottom:34px; left:8%; z-index:10; display:flex; align-items:center; gap:10px;
+      color:rgba(255,255,255,0.7); font-family:var(--mono-ish); font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase;
+    }
+    .hero-scroll-cue .line{width:28px; height:1px; background:rgba(255,255,255,0.5); animation:pulseLine 2s ease-in-out infinite;}
+    @keyframes pulseLine{0%,100%{width:28px;opacity:0.5;}50%{width:44px;opacity:1;}}
+    @media (max-width:768px){
+      .hero{height:78vh; min-height:460px;}
+      .hero-content{padding:0 6% 16%;}
+      .hero-scroll-cue{display:none;}
+    }
+
+    /* ===== DOOR PANEL (unchanged) ===== */
+    .door-wrapper{
+      position:fixed; top:50%; right:0; transform:translateY(-50%);
+      z-index:1100; display:flex; align-items:stretch; height:auto;
+    }
+    .door-unit{
+      display:flex; align-items:stretch;
+      transform:translateX(calc(100% - 64px));
+      transition:transform 0.55s var(--ease);
+    }
+    .door-unit.open{ transform:translateX(0); }
+    .door-handle{
+      position:relative; z-index:20; background:var(--navy-950); color:var(--gold-100);
+      border:none; width:64px; flex:0 0 64px; align-self:center; height:150px;
+      border-radius:16px 0 0 16px;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+      cursor:pointer; box-shadow:-6px 8px 24px rgba(10,18,48,0.22);
+      transition:background 0.25s var(--ease);
+    }
+    .door-handle:hover{background:var(--navy-800);}
+    .door-handle .dh-icon{font-size:1.05rem; color:var(--gold-500); transition:transform 0.45s var(--ease);}
+    .door-unit.open .dh-icon{transform:rotate(180deg);}
+    .door-handle .dh-label{
+      writing-mode:vertical-rl; text-orientation:mixed;
+      font-weight:700; font-size:0.76rem; letter-spacing:0.12em; text-transform:uppercase;
+    }
+    .door-panel{
+      width:380px; max-height:88vh; overflow-y:auto;
+      background:var(--white); border-radius:0 20px 20px 0;
+      border-top:3px solid var(--gold-500); border-right:1px solid var(--line);
+      box-shadow:18px 0 60px rgba(10,18,48,0.18); padding:36px 32px 32px;
+    }
+    .door-panel::-webkit-scrollbar{width:5px;}
+    .door-panel::-webkit-scrollbar-thumb{background:var(--line); border-radius:10px;}
+    .s-eyebrow{display:block; margin-bottom:8px;}
+    .s-panel-title{
+      font-family:var(--serif); font-weight:600; font-size:1.32rem; color:var(--navy-950);
+      margin:0 0 4px; line-height:1.3;
+    }
+    .s-panel-note{
+      font-size:0.85rem; color:var(--ink-soft); margin-bottom:24px; line-height:1.5;
+    }
+    .field-group{ margin-bottom:16px; }
+    .field-group.half-row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:0; }
+    .s-panel .form-label{
+      font-family:var(--mono-ish); font-weight:700; font-size:0.68rem; letter-spacing:0.06em;
+      text-transform:uppercase; color:var(--ink-soft); margin-bottom:6px; display:block;
+    }
+    .input-icon-wrap{ position:relative; }
+    .input-icon-wrap i{
+      position:absolute; left:-22px; top:50%; transform:translateY(-50%);
+      color:var(--gold-600); font-size:0.85rem; pointer-events:none;
+    }
+    .s-panel .form-control, .s-panel .form-select{
+      border-radius:12px; border:1.5px solid var(--line); padding:13px 15px 13px 40px;
+      font-size:0.92rem; font-family:var(--sans); background:var(--parchment);
+      transition:border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
+      width:100%; color:var(--ink);
+    }
+    .s-panel .form-select{ padding-left:15px; }
+    .s-panel .form-control:focus, .s-panel .form-select:focus{
+      border-color:var(--gold-500); box-shadow:0 0 0 4px rgba(212,161,63,0.14); outline:none; background:var(--white);
+    }
+    .s-panel .form-control::placeholder{color:#a9aec2;}
+    .btn-submit-panel{
+      background:linear-gradient(135deg, var(--navy-950), var(--navy-800)); color:var(--white); border:none; width:100%;
+      padding:16px; border-radius:40px; font-weight:700; font-size:0.94rem;
+      transition:transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease);
+      margin-top:20px; cursor:pointer; letter-spacing:0.02em;
+      display:flex; align-items:center; justify-content:center; gap:8px;
+      box-shadow:0 10px 26px -8px rgba(10,18,48,0.45);
+    }
+    .btn-submit-panel:hover{transform:translateY(-2px) scale(1.01); box-shadow:0 14px 32px -6px rgba(10,18,48,0.5);}
+    .btn-submit-panel:active{transform:translateY(0) scale(0.99);}
+    .btn-submit-panel i{color:var(--gold-400, var(--gold-500)); transition:transform 0.25s var(--ease);}
+    .btn-submit-panel:hover i{transform:translateX(3px);}
+    .captcha-wrap{display:flex; align-items:center; gap:12px; margin-top:16px; margin-bottom:12px;}
+    .captcha-wrap a{
+      width:44px; height:44px; flex:0 0 44px; border-radius:10px; background:var(--parchment-deep);
+      color:var(--gold-600); font-size:1rem; transition:0.25s var(--ease); cursor:pointer;
+      display:flex; align-items:center; justify-content:center; border:1.5px solid var(--line);
+    }
+    .captcha-wrap a:hover{transform:rotate(180deg); background:var(--gold-300); color:var(--navy-950); border-color:var(--gold-300);}
+    .cap_img{
+      flex:1; height:44px; border-radius:10px;
+      background:repeating-linear-gradient(45deg, var(--parchment-deep), var(--parchment-deep) 6px, var(--white) 6px, var(--white) 12px);
+      display:flex; align-items:center; justify-content:center; font-family:var(--mono-ish);
+      font-weight:700; letter-spacing:0.3em; color:var(--navy-800); font-size:0.85rem;
+      border:1.5px solid var(--line);
+    }
+    .s-panel-footnote{
+      display:flex; align-items:center; gap:8px; margin-top:16px;
+      font-size:0.76rem; color:var(--ink-soft);
+    }
+    .s-panel-footnote i{color:var(--open-text); font-size:0.85rem;}
+    @media (max-width:768px){
+      .door-wrapper{top:auto; bottom:0; right:0; left:0; transform:none; justify-content:center;}
+      .door-unit{
+        flex-direction:column; width:100%;
+        transform:translateY(calc(100% - 52px));
+        transition:transform 0.5s var(--ease);
+      }
+      .door-unit.open{ transform:translateY(0); }
+      .door-handle{
+        width:100%; flex:0 0 52px; height:52px; border-radius:16px 16px 0 0;
+        flex-direction:row; order:1;
+      }
+      .door-handle .dh-label{writing-mode:horizontal-tb;}
+      .door-unit.open .dh-icon{transform:rotate(90deg);}
+      .door-panel{
+        order:2; width:100%; border-radius:0; max-height:76vh;
+        border-right:none; border-top:3px solid var(--gold-500);
+      }
+    }
+
+    .reveal{opacity:0; transform:translateY(34px); transition:opacity 0.7s var(--ease), transform 0.7s var(--ease);}
+    .reveal.in{opacity:1; transform:translateY(0);}
+    .reveal-scale{opacity:0; transform:scale(0.94);}
+    .reveal-scale.in{opacity:1; transform:scale(1); transition:opacity 0.8s var(--ease), transform 0.8s var(--ease);}
+    .stagger .reveal:nth-child(1){transition-delay:0.02s;}
+    .stagger .reveal:nth-child(2){transition-delay:0.10s;}
+    .stagger .reveal:nth-child(3){transition-delay:0.18s;}
+    .stagger .reveal:nth-child(4){transition-delay:0.26s;}
+    .stagger .reveal:nth-child(5){transition-delay:0.34s;}
+    .stagger .reveal:nth-child(6){transition-delay:0.42s;}
+    .stagger .reveal:nth-child(7){transition-delay:0.50s;}
+    .stagger .reveal:nth-child(8){transition-delay:0.58s;}
+
+    section{padding:110px 0;}
+    .container{max-width:1220px; margin:0 auto; padding:0 28px;}
+    .section-head{max-width:640px; margin-bottom:56px;}
+    .section-head.center{margin-left:auto; margin-right:auto; text-align:center;}
+    .section-title{
+      font-family:var(--serif); font-weight:600; font-size:clamp(1.9rem, 3.4vw, 2.7rem);
+      letter-spacing:-0.02em; color:var(--navy-950); line-height:1.15;
+    }
+    .section-sub{color:var(--ink-soft); font-size:1rem; margin-top:14px; line-height:1.7;}
+
+    .accreditation-section{background:var(--white); padding:64px 0; border-bottom:1px solid var(--line);}
+    .accreditation-grid{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:17px 18px; margin-top:8px;}
+    .accreditation-grid img{height:135px; width:auto; opacity:0.62; filter:grayscale(0.3); transition:0.3s var(--ease);}
+    .accreditation-grid img:hover{opacity:1; filter:grayscale(0); transform:scale(1.06);}
+
+    .about-section{background:var(--parchment);}
+    .about-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:64px; align-items:center;}
+    .about-video{
+      border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-soft);
+      background:var(--navy-950); aspect-ratio:16/10; position:relative; cursor:pointer;
+    }
+    .about-video img{width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.6s var(--ease);}
+    .about-video:hover img{transform:scale(1.04);}
+    .about-video iframe{width:100%; height:100%; border:0; display:none;}
+    .about-video .play-btn{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none;}
+    .about-video .play-btn span{
+      width:76px; height:76px; border-radius:50%; background:rgba(255,255,255,0.92);
+      display:flex; align-items:center; justify-content:center; color:var(--navy-950);
+      font-size:1.3rem; box-shadow:0 10px 30px rgba(0,0,0,0.3); transition:transform 0.3s var(--ease);
+    }
+    .about-video:hover .play-btn span{transform:scale(1.08);}
+    .about-text p{color:var(--ink-soft); margin-bottom:1.3rem; font-size:1.02rem; line-height:1.8;}
+    .about-cta{
+      display:inline-flex; align-items:center; gap:10px; margin-top:8px; background:transparent;
+      color:var(--navy-950); border:1.5px solid var(--navy-950); padding:12px 26px; border-radius:40px;
+      font-weight:700; font-size:0.86rem; text-decoration:none; transition:0.25s var(--ease); cursor:pointer;
+    }
+    .about-cta:hover{background:var(--navy-950); color:var(--white);}
+
+    .counter-section{background:linear-gradient(155deg, var(--navy-950), var(--navy-800)); color:var(--white); padding:70px 0; position:relative; overflow:hidden;}
+    .counter-section::before{
+      content:''; position:absolute; inset:0;
+      background:radial-gradient(circle at 15% 20%, rgba(212,161,63,0.14), transparent 45%),
+                 radial-gradient(circle at 85% 80%, rgba(212,161,63,0.10), transparent 45%);
+    }
+    .counter-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:20px; text-align:center; position:relative; z-index:1;}
+    .counter-item i{font-size:1.7rem; color:var(--gold-500); margin-bottom:14px; display:block;}
+    .counter-item h2{font-family:var(--serif); font-size:2.3rem; font-weight:600; letter-spacing:-0.01em;}
+    .counter-item p{color:rgba(255,255,255,0.62); font-weight:500; font-size:0.82rem; margin-top:4px; letter-spacing:0.02em;}
+    @media (max-width:992px){.counter-grid{grid-template-columns:repeat(3,1fr); row-gap:36px;}}
+    @media (max-width:600px){.counter-grid{grid-template-columns:repeat(2,1fr);}}
+
+    /* ===== FACULTY CARD ===== */
+    .faculty-section{
+      background:var(--parchment-deep);
+      padding:120px 0;
+    }
+    .faculty-grid{
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:28px;
+      align-items:stretch;
+    }
+    @media (max-width:1100px){ .faculty-grid{grid-template-columns:repeat(2,1fr);} }
+    @media (max-width:600px){ .faculty-grid{grid-template-columns:1fr;} }
+
+    .faculty-card-new{
+      background:var(--white);
+      border-radius:var(--radius-md);
+      box-shadow:0 8px 28px rgba(10,18,48,0.06);
+      transition:transform 0.3s var(--ease), box-shadow 0.4s var(--ease);
+      display:flex;
+      flex-direction:column;
+      overflow:hidden;
+      border:1px solid var(--line);
+      text-align:left;
+      cursor:pointer;
+      font-family:inherit;
+      width:100%;
+      padding:0;
+      height:100%;
+    }
+    .faculty-card-new:hover{
+      transform:translateY(-6px);
+      box-shadow:0 20px 48px -12px rgba(10,18,48,0.18);
+      border-color:var(--gold-300);
+    }
+    .faculty-card-img{
+      position:relative;
+      overflow:hidden;
+      background:var(--navy-950);
+      aspect-ratio:16/10;
+    }
+    .faculty-card-img img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform 0.5s var(--ease);
+    }
+    .faculty-card-new:hover .faculty-card-img img{
+      transform:scale(1.06);
+    }
+    .faculty-card-img .faculty-status-badge{
+      position:absolute;
+      top:16px;
+      right:16px;
+      background:var(--open-bg);
+      color:var(--open-text);
+      font-size:0.65rem;
+      font-weight:700;
+      letter-spacing:0.04em;
+      text-transform:uppercase;
+      padding:6px 14px;
+      border-radius:40px;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    }
+    .faculty-card-body-new{
+      padding:22px 22px 26px;
+      flex:1;
+      display:flex;
+      flex-direction:column;
+    }
+    .faculty-card-body-new h4{
+      font-family:var(--serif);
+      font-weight:600;
+      font-size:1.25rem;
+      color:var(--navy-950);
+      margin:0 0 2px;
+      letter-spacing:-0.01em;
+    }
+    .faculty-card-body-new .field-tag{
+      font-family:var(--mono-ish);
+      font-size:0.7rem;
+      font-weight:700;
+      color:var(--gold-600);
+      text-transform:uppercase;
+      letter-spacing:0.06em;
+      margin-bottom:10px;
+    }
+    .faculty-card-body-new .desc-short{
+      font-size:0.88rem;
+      color:var(--ink-soft);
+      line-height:1.6;
+      margin:6px 0 14px;
+      flex:1;
+    }
+    .faculty-card-body-new .program-pills{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin:6px 0 16px;
+    }
+    .faculty-card-body-new .program-pills span{
+      background:var(--parchment-deep);
+      border-radius:40px;
+      padding:4px 14px;
+      font-size:0.7rem;
+      font-weight:600;
+      color:var(--navy-800);
+      border:1px solid var(--line);
+    }
+    .faculty-card-body-new .learn-link{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-weight:700;
+      font-size:0.8rem;
+      color:var(--navy-950);
+      text-decoration:none;
+      border-bottom:2px solid var(--gold-500);
+      padding-bottom:4px;
+      align-self:flex-start;
+      transition:gap 0.25s var(--ease);
+      margin-top:4px;
+    }
+    .faculty-card-new:hover .learn-link{
+      gap:14px;
+    }
+    .faculty-card-new .learn-link i{
+      font-size:0.7rem;
+      color:var(--gold-600);
+    }
+
+    /* ===== FACULTY MODAL ===== */
+    .fx-overlay{
+      position:fixed; inset:0; z-index:2000; background:rgba(10,18,48,0.55);
+      backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+      display:flex; align-items:center; justify-content:center; padding:24px;
+      opacity:0; visibility:hidden; transition:opacity 0.3s var(--ease), visibility 0.3s var(--ease);
+    }
+    .fx-overlay.open{opacity:1; visibility:visible;}
+    .fx-modal{
+      background:var(--white); border-radius:var(--radius-lg); overflow:hidden;
+      max-width:820px; width:100%; max-height:86vh; overflow-y:auto;
+      box-shadow:0 40px 90px -20px rgba(10,18,48,0.5);
+      transform:translateY(24px) scale(0.97); transition:transform 0.35s var(--ease);
+      display:grid; grid-template-columns:1fr 1.3fr;
+    }
+    .fx-overlay.open .fx-modal{transform:translateY(0) scale(1);}
+    .fx-modal-img{width:100%; height:100%; min-height:280px; object-fit:cover;}
+    .fx-modal-body{padding:36px 34px; position:relative;}
+    .fx-modal-close{
+      position:absolute; top:16px; right:16px; width:36px; height:36px; border-radius:50%;
+      background:var(--parchment-deep); border:none; color:var(--navy-950); font-size:1.1rem;
+      cursor:pointer; display:flex; align-items:center; justify-content:center; transition:0.2s;
+    }
+    .fx-modal-close:hover{background:var(--gold-300);}
+    .fx-title{font-family:var(--serif); font-size:1.55rem; color:var(--navy-950); font-weight:600; margin-top:8px;}
+    .fx-desc{color:var(--ink-soft); margin-top:14px; line-height:1.75; font-size:0.96rem;}
+    .fx-programs{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px;}
+    .fx-programs span{
+      background:var(--parchment-deep); color:var(--navy-900); font-size:0.78rem; font-weight:600;
+      padding:7px 16px; border-radius:20px; border:1px solid var(--line);
+    }
+    .fx-apply{
+      margin-top:26px; display:inline-flex; align-items:center; gap:8px;
+      background:var(--navy-950); color:var(--white); border:none; padding:12px 26px;
+      border-radius:40px; font-weight:700; font-size:0.85rem; cursor:pointer; transition:0.25s var(--ease);
+    }
+    .fx-apply:hover{background:var(--navy-800);}
+    @media (max-width:700px){
+      .fx-modal{grid-template-columns:1fr;}
+      .fx-modal-img{max-height:220px;}
+    }
+
+    /* brand strip, offerings, faq, footer (unchanged) */
+    .brand-strip{
+      background:var(--white);
+      padding:76px 0 68px;
+      border-bottom:1px solid var(--line);
+      position:relative;
+      overflow:hidden;
+    }
+    .brand-strip::before{
+      content:'';
+      position:absolute; inset:0;
+      background:radial-gradient(circle at 12% 15%, rgba(212,161,63,0.07), transparent 45%),
+                 radial-gradient(circle at 90% 85%, rgba(16,24,74,0.05), transparent 45%);
+      pointer-events:none;
+    }
+    .brand-strip-head{
+      max-width:640px; margin:0 auto 48px; text-align:center; position:relative; z-index:1;
+    }
+    .brand-strip-head .eyebrow{display:block; margin-bottom:14px;}
+    .brand-strip-head h2{
+      font-family:var(--serif); font-weight:700; font-size:clamp(1.9rem, 3.2vw, 2.6rem);
+      letter-spacing:-0.02em; color:var(--navy-950); line-height:1.15;
+      position:relative; display:inline-block; padding-bottom:18px;
+    }
+    .brand-strip-head h2::after{
+      content:''; position:absolute; left:50%; bottom:0; transform:translateX(-50%);
+      width:64px; height:4px; border-radius:4px;
+      background:linear-gradient(90deg, var(--gold-500), var(--navy-700));
+    }
+    .brand-strip-head p{color:var(--ink-soft); font-size:1.02rem; margin-top:16px; line-height:1.6;}
+    .marquee{
+      position:relative; width:100%; overflow:hidden;
+      -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      mask-image:linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    }
+    .marquee-track{
+      display:flex; align-items:center; gap:80px; width:max-content;
+      animation:marqueeScroll 26s linear infinite;
+    }
+    .marquee:hover .marquee-track{ animation-play-state:paused; }
+    @keyframes marqueeScroll{
+      from{ transform:translateX(0); }
+      to{ transform:translateX(-50%); }
+    }
+    .marquee-logo{
+      flex:0 0 auto; height:104px; display:flex; align-items:center; justify-content:center; padding:0 10px;
+    }
+    .marquee-logo img{
+      height:58px; width:auto; max-width:180px; object-fit:contain;
+      opacity:0.92;
+      transition:opacity 0.3s var(--ease), transform 0.3s var(--ease), filter 0.3s var(--ease);
+      filter:drop-shadow(0 6px 14px rgba(10,18,48,0.06));
+    }
+    .marquee-logo:hover img{
+      opacity:1; transform:scale(1.08) translateY(-4px);
+      filter:drop-shadow(0 12px 22px rgba(10,18,48,0.14));
+    }
+    @media (prefers-reduced-motion: reduce){ .marquee-track{ animation:none; } }
+    @media (max-width:768px){
+      .brand-strip{padding:56px 0 50px;}
+      .marquee-track{gap:56px;}
+      .marquee-logo{height:78px;}
+      .marquee-logo img{height:44px;}
+    }
+
+    .offerings-section{background:var(--parchment);}
+    .offering-row{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; padding:52px 0; border-bottom:1px solid var(--line);}
+    .offering-row:last-child{border-bottom:none;}
+    .offering-row:nth-child(even) .offering-media{order:2;}
+    .offering-media{border-radius:var(--radius-lg); overflow:hidden; aspect-ratio:4/3; box-shadow:var(--shadow-tight); position:relative;}
+    .offering-media img{width:100%; height:100%; object-fit:cover; transition:transform 0.6s var(--ease);}
+    .offering-row:hover .offering-media img{transform:scale(1.05);}
+    .offering-icon{
+      width:52px; height:52px; border-radius:14px; background:var(--navy-950); color:var(--gold-300);
+      display:flex; align-items:center; justify-content:center; font-size:1.25rem; margin-bottom:20px;
+    }
+    .offering-content h3{font-family:var(--serif); font-size:1.6rem; font-weight:600; color:var(--navy-950); letter-spacing:-0.01em;}
+    .offering-content p.lead{color:var(--ink-soft); font-size:1rem; margin-top:12px; line-height:1.75;}
+    .offering-highlights{list-style:none; margin-top:20px; display:flex; flex-direction:column; gap:10px;}
+    .offering-highlights li{display:flex; align-items:center; gap:10px; font-size:0.9rem; color:var(--ink); font-weight:500;}
+    .offering-highlights li i{color:var(--gold-600); font-size:0.85rem;}
+    @media (max-width:860px){
+      .offering-row{grid-template-columns:1fr; gap:28px; padding:36px 0;}
+      .offering-row:nth-child(even) .offering-media{order:0;}
+    }
+
+    .faq-section{background:var(--white);}
+    .faq-list{max-width:780px; margin:0 auto;}
+    .faq-item{border-bottom:1px solid var(--line);}
+    .faq-question{
+      font-family:var(--serif); font-weight:600; font-size:1.08rem; color:var(--navy-950);
+      display:flex; justify-content:space-between; align-items:center; cursor:pointer; padding:24px 4px; gap:20px;
+    }
+    .faq-question i{color:var(--gold-600); transition:transform 0.3s var(--ease); flex-shrink:0;}
+    .faq-question.open i{transform:rotate(180deg);}
+    .faq-answer{color:var(--ink-soft); padding:0 4px; font-size:0.95rem; line-height:1.7; max-height:0; overflow:hidden; transition:max-height 0.4s var(--ease), padding 0.4s var(--ease);}
+    .faq-answer.open{max-height:200px; padding-bottom:22px;}
+
+    .footer{background:var(--navy-950); color:rgba(255,255,255,0.72); padding:64px 0 28px; position:relative; overflow:hidden;}
+    .footer::before{content:''; position:absolute; inset:0; background:radial-gradient(circle at 90% 10%, rgba(212,161,63,0.08), transparent 40%);}
+    .footer-grid{display:grid; grid-template-columns:2fr 1fr 1fr 1.6fr; gap:44px; position:relative; z-index:1;}
+    .footer-brand{display:flex; align-items:center; gap:12px; margin-bottom:16px;}
+    .footer-logo-img{height:52px; width:auto; object-fit:contain; filter:brightness(0) invert(1); opacity:0.95;}
+    .footer p.desc{color:rgba(255,255,255,0.55); font-size:0.9rem; line-height:1.7; max-width:300px;}
+    .footer h4{color:var(--white); font-weight:700; font-size:0.85rem; letter-spacing:0.04em; text-transform:uppercase; margin-bottom:20px; font-family:var(--mono-ish);}
+    .footer a{color:rgba(255,255,255,0.62); text-decoration:none; transition:0.2s; font-size:0.92rem; line-height:2.1; display:block;}
+    .footer a:hover{color:var(--gold-300);}
+    .footer-contact p{display:flex; align-items:flex-start; gap:10px; font-size:0.9rem; margin-bottom:14px; color:rgba(255,255,255,0.72);}
+    .footer-contact i{color:var(--gold-500); margin-top:3px; width:14px;}
+    .social-links{display:flex; gap:10px; margin-top:18px;}
+    .social-links a{width:36px; height:36px; border-radius:50%; border:1px solid rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; font-size:0.85rem;}
+    .social-links a:hover{background:var(--gold-500); color:var(--navy-950); border-color:var(--gold-500);}
+    .footer-copy{border-top:1px solid rgba(255,255,255,0.08); padding-top:26px; margin-top:44px; text-align:center; font-size:0.82rem; color:rgba(255,255,255,0.45); position:relative; z-index:1;}
+    @media (max-width:900px){.footer-grid{grid-template-columns:1fr 1fr; row-gap:36px;}}
+    @media (max-width:560px){.footer-grid{grid-template-columns:1fr;}}
+
+    @media (max-width:992px){
+      .about-grid{grid-template-columns:1fr; gap:40px;}
+      section{padding:80px 0;}
+    }
+    @media (max-width:768px){
+      .nav-links a:not(.btn-enroll){display:none;}
+      .nav-mobile-icon{display:inline-block;}
+      section{padding:64px 0;}
+      .faculty-section{padding:80px 0;}
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible{
+      outline:2.5px solid var(--gold-500); outline-offset:2px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <div class="loader-mark">
+    <div class="loader-ring"></div>
+    <span>Swaminarayan University</span>
+  </div>
+</div>
+
+<header class="header" id="siteHeader">
+  <div class="container">
+    <a href="#" class="brand">
+      <img src="https://www.swaminarayanuniversity.ac.in/applynow/assets/image/logo_new.png" alt="Swaminarayan University" class="brand-logo-img" style="height: 70px; width: 200px;">
+    </a>
+    <nav class="nav-links">
+      <a href="#"><i class="fas fa-file-pdf"></i> Brochure</a>
+      <a href="tel:+916357675561"><i class="fas fa-phone-alt"></i> Talk to Expert</a>
+      <a href="https://www.swaminarayanuniversity.ac.in/" class="btn-enroll" id="headerApplyBtn" onclick="window.open('https://www.swaminarayanuniversity.ac.in/','_blank')">Enroll Now <i class="fas fa-arrow-right"></i></a>
+      <button class="nav-mobile-icon" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== CLEAR, UNFILTERED HERO SLIDESHOW ===== -->
+<section class="hero" aria-label="Introduction">
+  <div class="swiper hero-swiper">
+    <div class="swiper-wrapper">
+      <!-- Slide 1 -->
+      <div class="swiper-slide">
+        <picture>
+          <source media="(max-width:1024px)" srcset="https://www.swaminarayanuniversity.ac.in/applynow/assets/image/banerm2.webp">
+          <source media="(max-width:580px)" srcset="https://www.swaminarayanuniversity.ac.in/applynow/assets/image/mobile1.webp">
+          <img src="https://www.swaminarayanuniversity.ac.in/applynow/assets/image/banerd2.webp" alt="Swaminarayan University campus">
+        </picture>
+        <div class="hero-content">
+          <span class="eyebrow"></span>
+        </div>
+      </div>
+      <!-- Slide 2 -->
+      <div class="swiper-slide">
+        <picture>
+          <source media="(max-width:1024px)" srcset="https://www.swaminarayanuniversity.ac.in/applynow/assets/image/banerm3.webp">
+          <source media="(max-width:580px)" srcset="https://www.swaminarayanuniversity.ac.in/applynow/assets/image/mobile1.webp">
+          <img src="https://www.swaminarayanuniversity.ac.in/applynow/assets/image/banerd3.webp" alt="Research and innovation at the university">
+        </picture>
+        <div class="hero-content">
+          <span class="eyebrow"></span>
+        </div>
+      </div>
+    </div>
+    <div class="swiper-pagination"></div>
+  </div>
+</section>
+
+<div class="door-wrapper">
+  <div class="door-unit" id="doorUnit">
+    <button class="door-handle" id="doorHandle" aria-label="Open application form" aria-expanded="false">
+      <i class="fas fa-chevron-left dh-icon"></i>
+      <span class="dh-label">Apply Now</span>
+    </button>
+    <div class="door-panel" id="doorPanel">
+      <span class="eyebrow s-eyebrow">Admissions 2026</span>
+      <h4 class="s-panel-title">Start Your Application</h4>
+      <p class="s-panel-note">Share your details — our team will reach out within 24 hours.</p>
+      <form id="myForm" action="https://www.swaminarayanuniversity.ac.in/applynow/home/send_mail" method="post" aria-label="Admissions inquiry form">
+        <div class="field-group">
+          <label class="form-label" for="f-name" >Full Name *</label>
+          <div class="input-icon-wrap">
+            <i class="fas fa-user"></i>
+            <input type="text" id="f-name" name="name" class="form-control" placeholder="Your full name" required>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="form-label" for="f-phone">Phone *</label>
+          <div class="input-icon-wrap">
+            <i class="fas fa-phone"></i>
+            <input type="tel" id="f-phone" name="mobile" class="form-control" placeholder="10 digit number" oninput="this.value=this.value.replace(/[^0-9]/g,'')" maxlength="10" required>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="form-label" for="f-email">Email *</label>
+          <div class="input-icon-wrap">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="f-email" name="email" class="form-control" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="form-label" for="f-course">Course *</label>
+          <select class="form-select" id="f-course" name="course" required>
+            <option value="">Select a course</option>
+            <option>Engineering</option>
+            <option>Science</option>
+            <option>Commerce & Management</option>
+            <option>Arts</option>
+            <option>Law</option>
+            <option>IT & Computer Science</option>
+            <option>Pharmacy</option>
+          </select>
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <div class="captcha-wrap">
+            <div class="cap_img" id="capDisplay">83 K9</div>
+            <a href="javascript:void(0)" id="refresh-captcha" aria-label="Refresh captcha"><i class="fas fa-sync-alt"></i></a>
+          </div>
+          <input type="text" name="captcha" placeholder="Enter captcha" class="form-control" required>
+        </div>
+        <button type="submit" class="btn-submit-panel">Submit Application <i class="fas fa-arrow-right"></i></button>
+        <div class="s-panel-footnote"><i class="fas fa-shield-alt"></i> Your details are safe and never shared.</div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<section class="accreditation-section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Trusted & Recognized</span>
+      <h2 class="section-title" style="margin-top:10px;">Accreditation & Recognition</h2>
+    </div>
+    <div class="accreditation-grid stagger">
+      <img class="reveal" src="https://www.swaminarayanuniversity.ac.in/applynow/assets/image/acred/1.png" alt="Accreditation body 1">
+      <img class="reveal" src="https://www.swaminarayanuniversity.ac.in/applynow/assets/image/acred/2.png" alt="Accreditation body 2">
+      <img class="reveal" src="https://www.swaminarayanuniversity.ac.in/applynow/assets/image/acred/3.png" alt="Accreditation body 3">
+      <img class="reveal" src="https://www.swaminarayanuniversity.ac.in/applynow/assets/image/acred/4.png" alt="Accreditation body 4">
+      <img class="reveal" src="https://www.swaminarayanuniversity.ac.in/applynow/assets/image/acred/5.png" alt="Accreditation body 5">
+      <img class="reveal" src="https://www.swaminarayanuniversity.ac.in/applynow/assets/image/acred/6.png" alt="Accreditation body 6">
+      <img class="reveal" src="https://www.swaminarayanuniversity.ac.in/applynow/assets/image/acred/7.png" alt="Accreditation body 7">
+      <img class="reveal" src="https://www.swaminarayanuniversity.ac.in/applynow/assets/image/acred/8.png" alt="Accreditation body 8">
+      <img class="reveal" src="https://www.swaminarayanuniversity.ac.in/applynow/assets/image/acred/9.png" alt="Accreditation body 9">
+    </div>
+  </div>
+</section>
+
+<section class="about-section" aria-label="About the university">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-video reveal-scale" id="videoWrapper" role="button" tabindex="0" aria-label="Play university introduction video">
+        <img src="https://www.swaminarayanuniversity.ac.in/applynow/assets/image/thumb_nn.JPG" alt="University introduction video thumbnail" id="videoThumb">
+        <div class="play-btn"><span><i class="fas fa-play"></i></span></div>
+        <iframe id="videoFrame" src="https://youtu.be/Rywy-TJXabA" allowfullscreen title="University introduction video"></iframe>
+      </div>
+      <div class="about-text reveal">
+        <span class="eyebrow">Who We Are</span>
+        <h2 class="section-title" style="margin-top:10px; margin-bottom:22px;">About University</h2>
+        <p>Established in 2022 under the Gujarat Private Universities Act, Swaminarayan University is a beacon of holistic education, seamlessly blending academic excellence with spiritual enrichment. Nestled in a 100+ acre campus in Kalol, Gujarat.</p>
+        <p>Guided by Swaminarayan Sampradaya, we cultivate well-rounded individuals with strong ethics, critical thinking, and leadership skills. Our students thrive through extracurricular, sports, and community initiatives.</p>
+        <a href="#" class="about-cta">Explore More <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="counter-section" aria-label="University statistics">
+  <div class="container">
+    <div class="counter-grid">
+      <div class="counter-item reveal"><i class="fas fa-tree"></i><h2 class="counter" data-target="60" data-suffix="+">0</h2><p>Acres Campus</p></div>
+      <div class="counter-item reveal"><i class="fas fa-graduation-cap"></i><h2 class="counter" data-target="35" data-suffix="">0</h2><p>Years Experience</p></div>
+      <div class="counter-item reveal"><i class="fas fa-building"></i><h2 class="counter" data-target="300" data-suffix="+">0</h2><p>Companies</p></div>
+      <div class="counter-item reveal"><i class="fas fa-briefcase"></i><h2 class="counter" data-target="24" data-suffix=" LPA">0</h2><p>Highest Package</p></div>
+      <div class="counter-item reveal"><i class="fas fa-users"></i><h2 class="counter" data-target="1200" data-suffix="+">0</h2><p>Students</p></div>
+      <div class="counter-item reveal"><i class="fas fa-award"></i><h2 class="counter" data-target="15" data-suffix="+">0</h2><p>Accreditations</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FACULTY SECTION ===== -->
+<section class="faculty-section" aria-label="Choose your faculty">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Seven Faculties, One Vision</span>
+      <h2 class="section-title" style="margin-top:10px;">Choose Your Faculty</h2>
+      <p class="section-sub">Undergraduate, postgraduate, and doctoral programs across seven disciplines — each open for admission now.</p>
+    </div>
+
+    <div class="faculty-grid stagger" id="facultyGrid">
+      <!-- Engineering -->
+      <div class="faculty-card-new reveal" data-open="engineering">
+        <div class="faculty-card-img">
+          <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&h=400&fit=crop&q=80" alt="Engineering" loading="lazy">
+          <span class="faculty-status-badge"><i class="fas fa-circle-check"></i> Open</span>
+        </div>
+        <div class="faculty-card-body-new">
+          <h4>Engineering</h4>
+          <div class="field-tag">BE · ME · Ph.D</div>
+          <p class="desc-short">Innovate the future with hands-on labs and industry-aligned curricula.</p>
+          <div class="program-pills"><span>BE 4Y</span><span>ME 2Y</span><span>Ph.D</span></div>
+          <span class="learn-link">Learn More <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <!-- Management -->
+      <div class="faculty-card-new reveal" data-open="management">
+        <div class="faculty-card-img">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop&q=80" alt="Management" loading="lazy">
+          <span class="faculty-status-badge"><i class="fas fa-circle-check"></i> Open</span>
+        </div>
+        <div class="faculty-card-body-new">
+          <h4>Management</h4>
+          <div class="field-tag">BBA · MBA · Ph.D</div>
+          <p class="desc-short">Build business acumen and leadership through case studies and live projects.</p>
+          <div class="program-pills"><span>BBA 4Y</span><span>MBA 2Y</span><span>Ph.D</span></div>
+          <span class="learn-link">Learn More <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <!-- Commerce -->
+      <div class="faculty-card-new reveal" data-open="commerce">
+        <div class="faculty-card-img">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop&q=80" alt="Commerce" loading="lazy">
+          <span class="faculty-status-badge"><i class="fas fa-circle-check"></i> Open</span>
+        </div>
+        <div class="faculty-card-body-new">
+          <h4>Commerce</h4>
+          <div class="field-tag">B.Com · M.Com · Ph.D</div>
+          <p class="desc-short">Commerce with a professional edge in accounting, analytics, and finance.</p>
+          <div class="program-pills"><span>B.Com 4Y</span><span>M.Com 2Y</span><span>Ph.D</span></div>
+          <span class="learn-link">Learn More <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <!-- Science -->
+      <div class="faculty-card-new reveal" data-open="science">
+        <div class="faculty-card-img">
+          <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600&h=400&fit=crop&q=80" alt="Science" loading="lazy">
+          <span class="faculty-status-badge"><i class="fas fa-circle-check"></i> Open</span>
+        </div>
+        <div class="faculty-card-body-new">
+          <h4>Science</h4>
+          <div class="field-tag">B.Sc · M.Sc · Ph.D</div>
+          <p class="desc-short">Well-equipped labs across physics, chemistry, biology, and computing.</p>
+          <div class="program-pills"><span>B.Sc 4Y</span><span>M.Sc 2Y</span><span>Ph.D</span></div>
+          <span class="learn-link">Learn More <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <!-- Law -->
+      <div class="faculty-card-new reveal" data-open="law">
+        <div class="faculty-card-img">
+          <img src="https://images.unsplash.com/photo-1589391886645-d3c1b1f5a4b2?w=600&h=400&fit=crop&q=80" alt="Law" loading="lazy">
+          <span class="faculty-status-badge"><i class="fas fa-circle-check"></i> Open</span>
+        </div>
+        <div class="faculty-card-body-new">
+          <h4>Law</h4>
+          <div class="field-tag">LL.B · LL.M · Ph.D</div>
+          <p class="desc-short">Foundations of justice through moot courts and legal aid clinics.</p>
+          <div class="program-pills"><span>LL.B 3Y</span><span>LL.M 2Y</span><span>Ph.D</span></div>
+          <span class="learn-link">Learn More <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <!-- Arts -->
+      <div class="faculty-card-new reveal" data-open="arts">
+        <div class="faculty-card-img">
+          <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&h=400&fit=crop&q=80" alt="Arts" loading="lazy">
+          <span class="faculty-status-badge"><i class="fas fa-circle-check"></i> Open</span>
+        </div>
+        <div class="faculty-card-body-new">
+          <h4>Arts</h4>
+          <div class="field-tag">B.A · M.A · Ph.D</div>
+          <p class="desc-short">Humanities & expression across literature, languages, and social sciences.</p>
+          <div class="program-pills"><span>B.A 4Y</span><span>M.A 2Y</span><span>Ph.D</span></div>
+          <span class="learn-link">Learn More <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <!-- IT & Computer Science -->
+      <div class="faculty-card-new reveal" data-open="it">
+        <div class="faculty-card-img">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=400&fit=crop&q=80" alt="IT" loading="lazy">
+          <span class="faculty-status-badge"><i class="fas fa-circle-check"></i> Open</span>
+        </div>
+        <div class="faculty-card-body-new">
+          <h4>IT & Computer Science</h4>
+          <div class="field-tag">B.Sc IT · M.Sc IT · Ph.D</div>
+          <p class="desc-short">Software engineering, AI/ML, cloud systems, and cybersecurity.</p>
+          <div class="program-pills"><span>B.Sc 4Y</span><span>M.Sc 2Y</span><span>Ph.D</span></div>
+          <span class="learn-link">Learn More <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <!-- Doctoral Research -->
+      <div class="faculty-card-new reveal" data-open="phd">
+        <div class="faculty-card-img">
+          <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600&h=400&fit=crop&q=80" alt="Doctoral Research" loading="lazy">
+          <span class="faculty-status-badge"><i class="fas fa-circle-check"></i> Open</span>
+        </div>
+        <div class="faculty-card-body-new">
+          <h4>Doctoral Research</h4>
+          <div class="field-tag">Ph.D · All Faculties</div>
+          <p class="desc-short">Cross-disciplinary research leadership and funded scholar tracks.</p>
+          <div class="program-pills"><span>Ph.D</span><span>Funded Tracks</span><span>Mentorship</span></div>
+          <span class="learn-link">Learn More <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MODAL ===== -->
+<div class="fx-overlay" id="fxOverlay">
+  <div class="fx-modal">
+    <img class="fx-modal-img" id="fxImg" src="" alt="">
+    <div class="fx-modal-body">
+      <button class="fx-modal-close" id="fxClose" aria-label="Close"><i class="fas fa-xmark"></i></button>
+      <span class="eyebrow" id="fxEyebrow">Faculty</span>
+      <h3 class="fx-title" id="fxTitle">Engineering</h3>
+      <p class="fx-desc" id="fxDesc"></p>
+      <div class="fx-programs" id="fxPrograms"></div>
+      <button class="fx-apply" id="fxApply">Apply to this Faculty <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- brand strip, offerings, faq, footer -->
+<section class="brand-strip" aria-label="Recruiting partners">
+  <div class="container">
+    <div class="brand-strip-head">
+      <span class="eyebrow">Our Placement Record</span>
+      <h2>Where our graduates work</h2>
+      <p>Top companies trust us to deliver top talent.</p>
+    </div>
+  </div>
+  <div class="marquee">
+    <div class="marquee-track">
+      <div class="marquee-logo"><img src="https://cyberoctet.com/wp-content/uploads/2026/02/cyber-octet-logo-new.webp" alt="Cyber Octet"></div>
+      <div class="marquee-logo"><img src="https://media.cadilapharma.com/upload/cadila_logo_41b2229e6a.svg" alt="Cadila"></div>
+      <div class="marquee-logo"><img src="https://media.bosch-pt.co.in/media/professional/central_assets/bosch_logo/bosch.svg" alt="Bosch"></div>
+      <div class="marquee-logo"><img src="https://www.srmtl.com/img/Shree-Rama-Multi-Tech-Limited-Logo.png" alt="SRMTL"></div>
+      <div class="marquee-logo"><img src="https://www.infineon.com/etc.clientlibs/ifx/components/common/mainnavigation/clientlibs/resources/logo.svg" alt="Infineon"></div>
+      <!-- duplicate for seamless loop -->
+      <div class="marquee-logo" aria-hidden="true"><img src="https://cyberoctet.com/wp-content/uploads/2026/02/cyber-octet-logo-new.webp" alt=""></div>
+      <div class="marquee-logo" aria-hidden="true"><img src="https://media.cadilapharma.com/upload/cadila_logo_41b2229e6a.svg" alt=""></div>
+      <div class="marquee-logo" aria-hidden="true"><img src="https://media.bosch-pt.co.in/media/professional/central_assets/bosch_logo/bosch.svg" alt=""></div>
+      <div class="marquee-logo" aria-hidden="true"><img src="https://www.srmtl.com/img/Shree-Rama-Multi-Tech-Limited-Logo.png" alt=""></div>
+      <div class="marquee-logo" aria-hidden="true"><img src="https://www.infineon.com/etc.clientlibs/ifx/components/common/mainnavigation/clientlibs/resources/logo.svg" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<section class="offerings-section" aria-label="Holistic offerings">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Beyond the Classroom</span>
+      <h2 class="section-title" style="margin-top:10px;">Holistic Offerings</h2>
+      <p class="section-sub">Everything a residential university experience should carry — support, safety, and spaces built for focus.</p>
+    </div>
+    <div class="offerings-list">
+      <div class="offering-row reveal">
+        <div class="offering-media"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=600&fit=crop&q=80" alt="Career placement fair" loading="lazy"></div>
+        <div class="offering-content">
+          <div class="offering-icon"><i class="fas fa-briefcase"></i></div>
+          <h3>Training & Placement</h3>
+          <p class="lead">Bridging academics with industry, internships, and career opportunities from year one.</p>
+          <ul class="offering-highlights">
+            <li><i class="fas fa-check"></i> 300+ recruiting partners on campus</li>
+            <li><i class="fas fa-check"></i> Resume, aptitude & interview coaching</li>
+            <li><i class="fas fa-check"></i> Highest package of 24 LPA</li>
+          </ul>
+        </div>
+      </div>
+      <div class="offering-row reveal">
+        <div class="offering-media"><img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=800&h=600&fit=crop&q=80" alt="Transport" loading="lazy"></div>
+        <div class="offering-content">
+          <div class="offering-icon"><i class="fas fa-bus"></i></div>
+          <h3>Transport</h3>
+          <p class="lead">Safe, reliable, and well-connected commuting options across the region.</p>
+          <ul class="offering-highlights">
+            <li><i class="fas fa-check"></i> Routes across Ahmedabad & Mehsana</li>
+            <li><i class="fas fa-check"></i> GPS-tracked, driver-verified fleet</li>
+          </ul>
+        </div>
+      </div>
+      <div class="offering-row reveal">
+        <div class="offering-media"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&h=600&fit=crop&q=80" alt="Digital classrooms" loading="lazy"></div>
+        <div class="offering-content">
+          <div class="offering-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+          <h3>Digital Classrooms</h3>
+          <p class="lead">Interactive, tech-enabled learning with smartboards across every faculty.</p>
+          <ul class="offering-highlights">
+            <li><i class="fas fa-check"></i> Smartboard-equipped lecture halls</li>
+            <li><i class="fas fa-check"></i> Recorded lectures & LMS access</li>
+          </ul>
+        </div>
+      </div>
+      <div class="offering-row reveal">
+        <div class="offering-media"><img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=800&h=600&fit=crop&q=80" alt="Hostel" loading="lazy"></div>
+        <div class="offering-content">
+          <div class="offering-icon"><i class="fas fa-bed"></i></div>
+          <h3>Hostel</h3>
+          <p class="lead">Comfortable, secure, and disciplined residential facilities for outstation students.</p>
+          <ul class="offering-highlights">
+            <li><i class="fas fa-check"></i> Separate wings, 24/7 security</li>
+            <li><i class="fas fa-check"></i> Mess with nutritious vegetarian meals</li>
+          </ul>
+        </div>
+      </div>
+      <div class="offering-row reveal">
+        <div class="offering-media"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=600&fit=crop&q=80" alt="Gym" loading="lazy"></div>
+        <div class="offering-content">
+          <div class="offering-icon"><i class="fas fa-dumbbell"></i></div>
+          <h3>Gym</h3>
+          <p class="lead">A state-of-the-art fitness center supporting an active, balanced student life.</p>
+          <ul class="offering-highlights">
+            <li><i class="fas fa-check"></i> Modern equipment, trained staff</li>
+            <li><i class="fas fa-check"></i> Yoga & wellness sessions</li>
+          </ul>
+        </div>
+      </div>
+      <div class="offering-row reveal">
+        <div class="offering-media"><img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=800&h=600&fit=crop&q=80" alt="Library" loading="lazy"></div>
+        <div class="offering-content">
+          <div class="offering-icon"><i class="fas fa-book"></i></div>
+          <h3>Library & Labs</h3>
+          <p class="lead">Extensive resources and cutting-edge labs for research across every discipline.</p>
+          <ul class="offering-highlights">
+            <li><i class="fas fa-check"></i> 24/7 reading rooms & digital catalogue</li>
+            <li><i class="fas fa-check"></i> Specialized research labs per faculty</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-section" aria-label="Frequently asked questions">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Good to Know</span>
+      <h2 class="section-title" style="margin-top:10px;">Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-question open" onclick="toggleFaq(this)"><span>What is Swaminarayan University known for?</span> <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-answer open">Holistic education integrating academic excellence with spiritual and ethical values.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)"><span>When was it established?</span> <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-answer">Established in 2022 under the Gujarat Private Universities Act.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)"><span>Is it recognized by government bodies?</span> <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-answer">Yes, accredited by UGC, AICTE, BCI, PCI, INC, and more.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)"><span>What programs are offered?</span> <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-answer">Undergraduate, postgraduate, diploma, certificate, and doctoral programs across disciplines.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)"><span>Where is the campus?</span> <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-answer">Kalol, Gujarat, on Ahmedabad–Mehsana Highway.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="https://www.swaminarayanuniversity.ac.in/applynow/assets/image/logo_new.png" alt="Swaminarayan University" class="footer-logo-img">
+        </div>
+        <p class="desc">Shree Swaminarayan Vishvamangal Gurukul, Kalol, Gujarat. Holistic education blending academic excellence with spiritual enrichment.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#">Home</a>
+        <a href="#">Programs</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </div>
+      <div>
+        <h4>Programs</h4>
+        <a href="#">Engineering</a>
+        <a href="#">Management</a>
+        <a href="#">Arts</a>
+        <a href="#">Science</a>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p><i class="fas fa-map-pin"></i> Ahmedabad-Mehsana Hwy, Kalol</p>
+        <p><i class="fas fa-phone"></i> +91 63576 75561</p>
+        <p><i class="fas fa-envelope"></i> info@swaminarayanuniversity.ac.in</p>
+      </div>
+    </div>
+    <div class="footer-copy"><p>&copy; 2026 Swaminarayan University. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  (function(){
+    // loader
+    window.addEventListener('load', function() {
+      document.getElementById('loader').classList.add('hide');
+    });
+
+    // header scroll
+    var header = document.getElementById('siteHeader');
+    window.addEventListener('scroll', function() {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // hero swiper — clear images, no overlay
+    new Swiper('.hero-swiper', {
+      loop: true,
+      autoplay: { delay: 5000, disableOnInteraction: false },
+      effect: 'fade',
+      fadeEffect: { crossFade: true },
+      pagination: { el: '.swiper-pagination', clickable: true },
+      speed: 900
+    });
+
+    // door
+    var doorUnit = document.getElementById('doorUnit');
+    var doorHandle = document.getElementById('doorHandle');
+    function toggleDoor(e){
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      var isOpen = doorUnit.classList.toggle('open');
+      doorHandle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+    doorHandle.addEventListener('click', toggleDoor);
+    document.getElementById('headerApplyBtn').addEventListener('click', function(e){
+      e.preventDefault();
+      if (!doorUnit.classList.contains('open')) toggleDoor();
+      document.getElementById('doorPanel').scrollIntoView({behavior:'smooth', block:'center'});
+    });
+    document.getElementById('doorPanel').addEventListener('click', function(e){ e.stopPropagation(); });
+    document.addEventListener('click', function(e){
+      var wrapper = document.querySelector('.door-wrapper');
+      if (wrapper && !wrapper.contains(e.target) && doorUnit.classList.contains('open')) {
+        toggleDoor();
+      }
+    });
+
+    // video
+    var videoWrapper = document.getElementById('videoWrapper');
+    function playVideo(){
+      document.getElementById('videoThumb').style.display = 'none';
+      document.querySelector('.play-btn').style.display = 'none';
+      var iframe = document.getElementById('videoFrame');
+      iframe.style.display = 'block';
+      iframe.src = iframe.src;
+    }
+    videoWrapper.addEventListener('click', playVideo);
+    videoWrapper.addEventListener('keypress', function(e){ if(e.key === 'Enter') playVideo(); });
+
+    // counters
+    var counters = document.querySelectorAll('.counter');
+    var counterObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          var el = entry.target;
+          var target = parseInt(el.getAttribute('data-target'), 10);
+          var suffix = el.getAttribute('data-suffix') || '';
+          var count = 0;
+          var step = Math.max(1, Math.ceil(target / 44));
+          var interval = setInterval(function() {
+            count += step;
+            if (count >= target) { count = target; clearInterval(interval); }
+            el.textContent = count + suffix;
+          }, 28);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function(c) { counterObserver.observe(c); });
+
+    // reveal observer
+    var revealEls = document.querySelectorAll('.reveal, .reveal-scale');
+    var revealObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+    revealEls.forEach(function(el) { revealObserver.observe(el); });
+
+    // faq
+    window.toggleFaq = function(el) {
+      var answer = el.nextElementSibling;
+      answer.classList.toggle('open');
+      el.classList.toggle('open');
+    };
+
+    // captcha
+    function randomCaptcha(){
+      var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      var out = '';
+      for (var i=0;i<5;i++){ out += chars[Math.floor(Math.random()*chars.length)]; }
+      return out;
+    }
+    document.getElementById('refresh-captcha').addEventListener('click', function(){
+      document.getElementById('capDisplay').textContent = randomCaptcha();
+    });
+
+    // faculty modal data
+    var facultyData = {
+      engineering: {
+        eyebrow: 'Faculty of Engineering', title: 'Engineering',
+        desc: 'Innovate the future with engineering excellence — hands-on labs, industry-aligned curricula, and research-led faculty mentorship across mechanical, civil, computer, and electrical streams.',
+        programs: ['BE — 4 Years', 'ME — 2 Years', 'Ph.D — Research'],
+        img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=700&h=700&fit=crop&q=80'
+      },
+      management: {
+        eyebrow: 'Faculty of Management', title: 'Management',
+        desc: 'Transform into a global manager through case studies, live industry projects, and leadership mentorship built around real business strategy.',
+        programs: ['BBA (Hons.) — 4 Years', 'MBA — 2 Years', 'Ph.D — Research'],
+        img: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&h=700&fit=crop&q=80'
+      },
+      commerce: {
+        eyebrow: 'Faculty of Commerce', title: 'Commerce',
+        desc: 'Commerce with a professional edge — accounting, taxation, analytics, and finance, grounded in practical, industry-relevant training.',
+        programs: ['B.Com (Hons.) — 4 Years', 'M.Com — 2 Years', 'Ph.D — Research'],
+        img: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=700&h=700&fit=crop&q=80'
+      },
+      science: {
+        eyebrow: 'Faculty of Science', title: 'Science',
+        desc: 'Science for discovery — well-equipped labs across physics, chemistry, biology, and computing, with active undergraduate research opportunities.',
+        programs: ['B.Sc (Hons.) — 4 Years', 'M.Sc — 2 Years', 'Ph.D — Research'],
+        img: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=700&h=700&fit=crop&q=80'
+      },
+      law: {
+        eyebrow: 'Faculty of Law', title: 'Law',
+        desc: 'Foundations of justice through moot courts, legal aid clinics, and constitutional scholarship, preparing advocates and legal scholars alike.',
+        programs: ['LL.B — 3 Years', 'LL.M — 2 Years', 'Ph.D — Research'],
+        img: 'https://images.unsplash.com/photo-1589391886645-d3c1b1f5a4b2?w=700&h=700&fit=crop&q=80'
+      },
+      arts: {
+        eyebrow: 'Faculty of Arts', title: 'Arts',
+        desc: 'Humanities & expression across literature, languages, psychology, and the social sciences — built for critical and creative thinkers.',
+        programs: ['B.A (Hons.) — 4 Years', 'M.A — 2 Years', 'Ph.D — Research'],
+        img: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=700&h=700&fit=crop&q=80'
+      },
+      it: {
+        eyebrow: 'Faculty of IT & Computer Science', title: 'IT & Computer Science',
+        desc: 'IT for the digital age — software engineering, AI/ML, cloud systems, and cybersecurity, taught with current industry tooling.',
+        programs: ['B.Sc IT (Hons.) — 4 Years', 'M.Sc IT — 2 Years', 'Ph.D — Research'],
+        img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=700&h=700&fit=crop&q=80'
+      },
+      phd: {
+        eyebrow: 'Doctoral Research', title: 'Doctoral Research',
+        desc: 'Cross-disciplinary research leadership, supervised publication support, and funded scholar tracks across all seven faculties.',
+        programs: ['Ph.D — All Faculties', 'Funded Scholar Tracks', 'Publication Support'],
+        img: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=700&h=700&fit=crop&q=80'
+      }
+    };
+
+    // modal controls
+    var fxOverlay = document.getElementById('fxOverlay');
+    var fxTitle = document.getElementById('fxTitle');
+    var fxEyebrow = document.getElementById('fxEyebrow');
+    var fxDesc = document.getElementById('fxDesc');
+    var fxImg = document.getElementById('fxImg');
+    var fxPrograms = document.getElementById('fxPrograms');
+    var fxClose = document.getElementById('fxClose');
+    var fxApply = document.getElementById('fxApply');
+
+    function openFacultyModal(key){
+      var data = facultyData[key];
+      if (!data) return;
+      fxEyebrow.textContent = data.eyebrow;
+      fxTitle.textContent = data.title;
+      fxDesc.textContent = data.desc;
+      fxImg.src = data.img;
+      fxImg.alt = data.title + ' programs';
+      fxPrograms.innerHTML = '';
+      data.programs.forEach(function(p){
+        var span = document.createElement('span');
+        span.textContent = p;
+        fxPrograms.appendChild(span);
+      });
+      fxOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeFacultyModal(){
+      fxOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // attach click to NEW cards
+    document.querySelectorAll('.faculty-card-new').forEach(function(card){
+      card.addEventListener('click', function(e){
+        var key = this.getAttribute('data-open');
+        if (key) openFacultyModal(key);
+      });
+    });
+
+    fxClose.addEventListener('click', closeFacultyModal);
+    fxOverlay.addEventListener('click', function(e){
+      if (e.target === fxOverlay) closeFacultyModal();
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') closeFacultyModal();
+    });
+    fxApply.addEventListener('click', function(){
+      closeFacultyModal();
+      if (!doorUnit.classList.contains('open')) toggleDoor();
+      document.getElementById('doorPanel').scrollIntoView({behavior:'smooth', block:'center'});
+    });
+
+    // mobile menu
+    document.querySelector('.nav-mobile-icon').addEventListener('click', function(){
+      if (!doorUnit.classList.contains('open')) toggleDoor();
+      document.getElementById('doorPanel').scrollIntoView({behavior:'smooth', block:'center'});
+    });
+  })();
+</script>
+</body> 
+</html>
