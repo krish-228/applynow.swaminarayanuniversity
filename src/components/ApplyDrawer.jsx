@@ -22,7 +22,10 @@ export default function ApplyDrawer({ isOpen, onToggle, initialCourse = '', appl
   const [captchaCode, setCaptchaCode] = useState(() => createCaptchaCode());
   const [isRefreshingCaptcha, setIsRefreshingCaptcha] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submittedInfo, setSubmittedInfo] = useState(null);
+  const [honeypot, setHoneypot] = useState('');
   const [prevApplyRequest, setPrevApplyRequest] = useState(applyRequest);
   const [prevInitialCourse, setPrevInitialCourse] = useState(initialCourse);
 
@@ -40,6 +43,7 @@ export default function ApplyDrawer({ isOpen, onToggle, initialCourse = '', appl
       setFormData((prev) => ({ ...prev, course: applyRequest.course }));
     }
     setIsSubmitted(false);
+    setSubmittedInfo(null);
     setErrorMessage('');
   } else if (initialCourse && initialCourse !== prevInitialCourse) {
     setPrevInitialCourse(initialCourse);
@@ -106,19 +110,24 @@ export default function ApplyDrawer({ isOpen, onToggle, initialCourse = '', appl
     if (errorMessage) setErrorMessage('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     // Validation
-    if (!formData.name.trim()) {
+    if (trimmedName.length < 2) {
       setErrorMessage('Please enter your full name.');
       return;
     }
-    if (formData.phone.length < 10) {
+    if (formData.phone.length !== 10) {
       setErrorMessage('Please enter a valid 10-digit phone number.');
       return;
     }
-    if (!formData.email.trim() || !formData.email.includes('@')) {
+    if (!emailPattern.test(trimmedEmail)) {
       setErrorMessage('Please enter a valid email address.');
       return;
     }
@@ -137,9 +146,60 @@ export default function ApplyDrawer({ isOpen, onToggle, initialCourse = '', appl
       return;
     }
 
-    // Form success
-    setIsSubmitted(true);
+    setIsSubmitting(true);
     setErrorMessage('');
+
+    try {
+      const response = await fetch('/api/apply.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          name: trimmedName,
+          phone: formData.phone,
+          email: trimmedEmail,
+          course: formData.course,
+          website: honeypot
+        })
+      });
+
+      const contentType = response.headers.get('content-type') || '';
+      const result = contentType.includes('application/json') ? await response.json() : null;
+
+      if (!response.ok || !result?.ok) {
+        throw new Error(
+          result?.message ||
+            'Unable to submit your application right now. Please try again or email admission@swaminarayanuniversity.ac.in.'
+        );
+      }
+
+      setSubmittedInfo({
+        name: trimmedName,
+        phone: formData.phone,
+        email: trimmedEmail,
+        course: formData.course
+      });
+      setIsSubmitted(true);
+      setFormData({
+        name: '',
+        phone: '',
+        email: '',
+        course: formData.course,
+        captchaInput: ''
+      });
+      setHoneypot('');
+      generateCaptcha();
+    } catch (error) {
+      setErrorMessage(
+        error instanceof Error && error.message
+          ? error.message
+          : 'Network error while submitting. Please try again or call +91 63576 75561.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -150,7 +210,10 @@ export default function ApplyDrawer({ isOpen, onToggle, initialCourse = '', appl
       course: '',
       captchaInput: ''
     });
+    setHoneypot('');
+    setSubmittedInfo(null);
     setIsSubmitted(false);
+    setErrorMessage('');
     generateCaptcha();
   };
 
@@ -198,8 +261,10 @@ export default function ApplyDrawer({ isOpen, onToggle, initialCourse = '', appl
                 <i className="fas fa-circle-check" aria-hidden="true"></i>
                 <h5>Application Received!</h5>
                 <p>
-                  Thank you, <strong>{formData.name}</strong>. Our admissions counselor will contact you at{' '}
-                  <strong>{formData.phone}</strong> regarding <strong>{formData.course}</strong> admissions.
+                  Thank you, <strong>{submittedInfo?.name}</strong>. Your inquiry for{' '}
+                  <strong>{submittedInfo?.course}</strong> has been sent to{' '}
+                  <strong>admission@swaminarayanuniversity.ac.in</strong>. Our admissions counselor will reach out at{' '}
+                  <strong>+91 {submittedInfo?.phone}</strong>.
                 </p>
                 <button
                   type="button"
@@ -211,7 +276,7 @@ export default function ApplyDrawer({ isOpen, onToggle, initialCourse = '', appl
                 </button>
               </div>
             ) : (
-              <form id="myForm" onSubmit={handleSubmit} noValidate>
+              <form id="myForm" onSubmit={handleSubmit} aria-busy={isSubmitting} noValidate>
                 {errorMessage && (
                   <div
                     style={{
@@ -230,6 +295,19 @@ export default function ApplyDrawer({ isOpen, onToggle, initialCourse = '', appl
                   </div>
                 )}
 
+                <div className="form-honeypot" aria-hidden="true">
+                  <label htmlFor="f-website">Website</label>
+                  <input
+                    type="text"
+                    id="f-website"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </div>
+
                 <div className="field-group">
                   <label className="form-label" htmlFor="f-name">
                     Full Name *
@@ -243,6 +321,8 @@ export default function ApplyDrawer({ isOpen, onToggle, initialCourse = '', appl
                       ref={nameInputRef}
                       className="form-control"
                       placeholder="Your full name"
+                      autoComplete="name"
+                      maxLength={120}
                       value={formData.name}
                       onChange={handleChange}
                       required
@@ -262,6 +342,8 @@ export default function ApplyDrawer({ isOpen, onToggle, initialCourse = '', appl
                       name="phone"
                       className="form-control"
                       placeholder="10 digit number"
+                      inputMode="numeric"
+                      autoComplete="tel-national"
                       maxLength={10}
                       value={formData.phone}
                       onChange={handleChange}
@@ -282,6 +364,8 @@ export default function ApplyDrawer({ isOpen, onToggle, initialCourse = '', appl
                       name="email"
                       className="form-control"
                       placeholder="you@example.com"
+                      autoComplete="email"
+                      maxLength={160}
                       value={formData.email}
                       onChange={handleChange}
                       required
@@ -339,8 +423,16 @@ export default function ApplyDrawer({ isOpen, onToggle, initialCourse = '', appl
                   />
                 </div>
 
-                <button type="submit" className="btn-submit-panel">
-                  Submit Application <i className="fas fa-arrow-right" aria-hidden="true"></i>
+                <button type="submit" className="btn-submit-panel" disabled={isSubmitting}>
+                  {isSubmitting ? (
+                    <>
+                      <i className="fas fa-circle-notch fa-spin" aria-hidden="true"></i> Sending Application...
+                    </>
+                  ) : (
+                    <>
+                      Submit Application <i className="fas fa-arrow-right" aria-hidden="true"></i>
+                    </>
+                  )}
                 </button>
 
                 <div className="s-panel-footnote">

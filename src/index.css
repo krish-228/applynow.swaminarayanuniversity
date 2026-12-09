@@ -954,6 +954,27 @@ section {
   transform: translateX(4px);
 }
 
+.btn-submit-panel:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-submit-panel:disabled i {
+  transform: none;
+}
+
+.form-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .s-panel-footnote {
   display: flex;
   align-items: center;
