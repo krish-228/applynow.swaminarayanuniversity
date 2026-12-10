@@ -252,7 +252,7 @@ export default function ApplyDrawer({ isOpen, onToggle, initialCourse = '', appl
             tabIndex={-1}
             inert={!isOpen}
           >
-            <span className="eyebrow s-eyebrow">Admissions 2026</span>
+            <span className="eyebrow s-eyebrow">Admissions 2027</span>
             <h4 className="s-panel-title">Start Your Application</h4>
             <p className="s-panel-note">Share your details — our team will reach out within 24 hours.</p>
 

@@ -59,7 +59,7 @@ export default function FacultySection({ onSelectFaculty, onApply }) {
           <h2 className="section-title">Choose Your Faculty</h2>
           <p className="section-sub">
             Explore 18 prestigious faculties offering industry-integrated undergraduate, postgraduate,
-            doctoral, and professional certification programs — Admissions Open for 2026.
+            doctoral, and professional certification programs — Admissions 2027 Open.
           </p>
         </div>
 
@@ -169,7 +169,7 @@ export default function FacultySection({ onSelectFaculty, onApply }) {
                         </span>
                       )}
                       <span className="faculty-live-status">
-                        <span className="live-dot" aria-hidden="true"></span> Admissions Open
+                        <span className="live-dot" aria-hidden="true"></span> Admissions 2027 Open
                       </span>
                     </div>
                   </div>

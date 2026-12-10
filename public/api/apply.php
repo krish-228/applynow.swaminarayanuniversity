@@ -84,7 +84,7 @@ try {
     $submittedAt = gmdate('d M Y, H:i') . ' UTC';
 }
 
-$subjectPlain = "[Admissions 2026] New Application - {$course} ({$name})";
+$subjectPlain = "[Admissions 2027] New Application - {$course} ({$name})";
 $encodedSubject = '=?UTF-8?B?' . base64_encode($subjectPlain) . '?=';
 $encodedReplyName = '=?UTF-8?B?' . base64_encode($name) . '?=';
 
@@ -94,7 +94,7 @@ $safeEmail = htmlspecialchars($email, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 $safeCourse = htmlspecialchars($course, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 $safeTime = htmlspecialchars($submittedAt, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 
-$plainBody = "Swaminarayan University - Admissions 2026 Inquiry\n"
+$plainBody = "Swaminarayan University - Admissions 2027 Inquiry\n"
     . "==================================================\n"
     . "Full Name : {$name}\n"
     . "Phone     : +91 {$phone}\n"
@@ -111,7 +111,7 @@ $htmlBody = <<<HTML
     <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e6decb;">
       <tr>
         <td style="background:#0a1230;padding:22px 26px;border-bottom:3px solid #d4a13f;">
-          <div style="font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#e9c876;font-weight:700;">Swaminarayan University · Admissions 2026</div>
+          <div style="font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#e9c876;font-weight:700;">Swaminarayan University · Admissions 2027</div>
           <h1 style="margin:6px 0 0;font-size:20px;line-height:1.3;color:#ffffff;font-weight:700;">New Student Application Inquiry</h1>
         </td>
       </tr>

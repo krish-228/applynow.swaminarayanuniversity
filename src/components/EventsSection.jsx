@@ -336,7 +336,7 @@ export default function EventsSection({ onApply }) {
                 className="album-apply-btn"
                 onClick={handleApplyFromAlbum}
               >
-                Apply for Admissions 2026 <i className="fas fa-arrow-right" aria-hidden="true"></i>
+                Apply for Admissions 2027 <i className="fas fa-arrow-right" aria-hidden="true"></i>
               </button>
             </div>
           </div>

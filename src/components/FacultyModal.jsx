@@ -80,7 +80,7 @@ export default function FacultyModal({ faculty, onClose, onApply }) {
                 </span>
               )}
               <span className="fx-badge-open">
-                <span className="live-dot"></span> Admissions 2026 Open
+                <span className="live-dot"></span> Admissions 2027 Open
               </span>
             </div>
           </div>
